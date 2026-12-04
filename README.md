@@ -1,61 +1,81 @@
-# Wanderly – Find Your Next Escape
+# FreshFold – Laundry Services
 
-A responsive travel-themed landing page built with semantic HTML5, CSS3, and vanilla JavaScript. The project focuses on implementing an accessible, smooth CSS Call-To-Action (CTA) button hover effect inside a balanced hero section.
+A clean, responsive Laundry Services landing page built with semantic HTML5 and CSS3. The layout is structured using `display: inline-block` for the navigation bar and viewport units (`vh` and `vw`) so the entire desktop experience fits within `100vh` without vertical scrolling.
 
 ## Objective
 
-Create a clean, beginner-friendly responsive landing page featuring a prominent **"Explore Destinations"** CTA button that enlarges and tilts smoothly on hover using pure CSS transitions and transforms, while returning smoothly to its original state on mouse leave.
+Rebuild the TuteDude Task 5 assignment as a dedicated Laundry Services website (**FreshFold**) that strictly follows the mentor's technical requirements: an `inline-block` three-part navigation bar (without Flexbox or CSS Grid), a `100vh` viewport-fitted hero layout, accessible hover/focus-visible states, and a local laundry photograph.
 
 ## Features
 
-- **Responsive Navigation Bar:** Features the **Wanderly** text logo, four navigation links (`Home`, `Destinations`, `About`, `Contact`), and a mobile toggle menu for smaller screens.
-- **Hero Section:** Two-column layout pairing a travel headline, short descriptive paragraph, and CTA button on the left with a local travel illustration on the right.
-- **Pure CSS CTA Hover Effect:** Smoothly scales (`scale(1.08)`) and tilts (`rotate(-3deg)`) the terracotta CTA button on hover without altering its color identity or causing horizontal overflow.
-- **Keyboard Accessibility:** Includes `:focus-visible` styling for navigation links, the mobile menu button, and the CTA button.
-- **Responsive Layout:** Adapts cleanly across desktop, laptop, tablet, and mobile viewports using Flexbox and CSS media queries.
+- **Three-Part `inline-block` Navbar:** Displays the **FreshFold** brand on the left, four navigation links (`Home`, `Services`, `About Us`, `Contact Us`) in the center, and **Samendra Bankar** on the right.
+- **`100vh` Viewport-Fitted Hero Layout:** Combines an `11vh` header with an `89vh` main hero section so the desktop page fits cleanly inside a single viewport without vertical scrolling.
+- **Two-Column Hero Content:**
+  - **Left Section:** Introductory label (`YOUR LAUNDRY, OUR CARE`), heading (`Fresh Clothes. More Time for You.`), service description, and the **Book a Service Today** CTA button.
+  - **Right Section:** High-resolution local laundry photograph styled with `object-fit: cover` and rounded corners.
+- **Accessibility:** Readable sage-green and dark-green colour contrast on a warm off-white background, `:hover` feedback, `:focus-visible` keyboard outlines, and descriptive `alt` text.
+- **Responsive Design:** Media queries adapt the navbar and hero layout smoothly for tablet and mobile screens without clipping content.
 
 ## Technologies Used
 
-- **HTML5** (Semantic elements: `<header>`, `<nav>`, `<main>`, `<section>`, `<footer>`)
-- **CSS3** (Flexbox, CSS Transitions, CSS Transforms, Media Queries, `:hover`, `:focus-visible`)
-- **Vanilla JavaScript** (Used solely for toggling the mobile navigation menu)
-- **SVG** (Local travel-inspired illustration)
+- **HTML5** (`<header>`, `<nav>`, `<main>`, `<section>`, `<div>`, `<a>`, `<img>`)
+- **CSS3** (`display: inline-block`, `vh`/`vw` viewport units, CSS box model, `object-fit: cover`, `:hover`, `:focus-visible`, `@media` queries)
 
 ## Project Structure
 
 ```text
-TuteDude-Task-Hover-Effects/
+TuteDude-Task-5-Laundry-Resubmission/
+│
 ├── index.html
 ├── style.css
-├── script.js
 ├── README.md
+│
 └── assets/
     └── images/
-        └── travel-escape.svg
+        └── laundry-service.jpg
 ```
 
 ## Instructions to Run the Project
 
-1. Download or clone the `TuteDude-Task-Hover-Effects` folder.
-2. Open the folder and double-click `index.html` to open it directly in any modern web browser (Chrome, Edge, Firefox, or Safari).
-3. *(Optional)* Serve the folder with a local server (for example, `python -m http.server 8000` or the VS Code Live Server extension) and visit `http://localhost:8000`.
+1. Open the `TuteDude-Task-5-Laundry-Resubmission` folder.
+2. Double-click `index.html` to open it in any modern web browser.
+3. *(Optional)* Run a local static server from inside the folder:
+   ```powershell
+   python -m http.server 8000
+   ```
+   and visit `http://localhost:8000`.
 
-## Explanation of the CTA Hover Effect
+## Explanation of Inline and Inline-Block Navbar Layout
 
-The **"Explore Destinations"** button uses CSS `transform` and `transition` in `style.css`:
+The navigation bar (`.navbar`) avoids Flexbox and CSS Grid completely and instead uses `display: inline-block`:
 
-- **Normal State (`.cta-button`):** Starts at `transform: scale(1) rotate(0deg);` with a terracotta background (`#D96B43`) and a soft shadow. The `transition: transform 0.3s ease, box-shadow 0.3s ease;` property ensures all changes animate smoothly.
-- **Hover State (`.cta-button:hover`):** Applies `transform: scale(1.08) rotate(-3deg);` and slightly deepens the shadow while keeping the exact `#D96B43` background color.
-- **Mouse Leave:** Because the hover rule only applies while the pointer is over the button, moving the cursor away smoothly transitions the button back to `scale(1) rotate(0deg)` over `0.3s`.
-- **Keyboard Focus (`.cta-button:focus-visible`):** Adds a high-contrast forest-green outline (`#1E4631`) with `outline-offset: 4px` so keyboard users can clearly see focus.
+- `.navbar` is given `font-size: 0` to remove the default whitespace gap between inline-block children, and each child restores its own readable `font-size`.
+- A `::before` pseudo-element with `height: 100%` and `vertical-align: middle` vertically centers all three navbar sections inside the `11vh` header.
+- `.nav-brand` (`width: 22%`, `text-align: left`), `.nav-links` (`width: 56%`, `text-align: center`), and `.nav-user` (`width: 22%`, `text-align: right`) sit side-by-side on a single horizontal line (`22% + 56% + 22% = 100%`).
+- Individual `<li>` items and `<a>` links inside `.nav-links` also use `display: inline-block` with horizontal `vw` margins.
+
+## Explanation of Viewport Units
+
+Viewport units size elements relative to the browser window:
+
+- **`vh` (viewport height):** `1vh` equals 1% of the viewport height. Used for `.page-container` (`100vh`), `.site-header` (`11vh`), `.hero-main` (`89vh`), `.hero-image` (`74vh`), and vertical margins/paddings.
+- **`vw` (viewport width):** `1vw` equals 1% of the viewport width. Used for horizontal container padding (`5vw`), navigation link spacing (`1.4vw`), button padding (`2.2vw`), and fluid `clamp()` typography.
+
+## Explanation of the 100vh Layout
+
+On desktop viewports, `.page-container` is set to `height: 100vh`. Inside it, `.site-header` occupies `11vh` and `.hero-main` occupies `89vh` (`11vh + 89vh = 100vh`). Because `box-sizing: border-box` is applied globally, padding and borders are included inside those heights rather than added on top, keeping the entire page fitted to the viewport without vertical scrolling. On screens `<= 768px`, `.page-container` switches to `height: auto; min-height: 100vh;` so stacked mobile content is never clipped.
+
+## Explanation of the CSS Box Model
+
+Every element uses `box-sizing: border-box` via the universal selector (`*`). This ensures that `width`, `height`, `padding`, and `border` are calculated within the element's declared dimensions, making percentage widths (`22% + 56% + 22%`) and viewport heights (`11vh + 89vh`) predictable and preventing unexpected overflow.
 
 ## Learning Outcomes
 
-- Structuring a landing page using semantic HTML5 tags.
-- Combining multiple CSS transform functions (`scale()` and `rotate()`) in a single hover interaction.
-- Using `transition` for smooth enter and leave animations without JavaScript.
-- Preventing horizontal overflow when elements scale up on hover.
-- Implementing responsive layouts with Flexbox and media queries, plus progressive mobile navigation with vanilla JavaScript.
+- Building a three-column horizontal navigation bar using `display: inline-block`, `text-align`, and `vertical-align` without Flexbox or Grid.
+- Designing a full-screen `100vh` landing page using `vh` and `vw` viewport units.
+- Applying `box-sizing: border-box` for predictable sizing across percentage and viewport-based layouts.
+- Styling responsive photography with `object-fit: cover` and adapting layouts cleanly with media queries.
+- Implementing accessible `:hover` and `:focus-visible` states with strong colour contrast.
 
 ## Author
 
